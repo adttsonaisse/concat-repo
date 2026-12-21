@@ -28,10 +28,10 @@ conflicts=('concat')
 options=('!strip' '!debug')
 noextract=("concat-${pkgver}-x86_64.deb")
 source=(
-  "concat-${pkgver}-x86_64.deb::https://github.com/jub0t/Concat/releases/download/v${pkgver}/Concat-${pkgver}-linux-x86_64.deb"
+  "concat-${pkgver}-x86_64.deb::https://github.com/jub0t/Concat/releases/download/v0.2.14/Concat-0.2.14-linux-x86_64.deb"
 )
 sha256sums=(
-  'SKIP'
+  '919f78b2defc31f43ccf665010990ccb5f136836c2ef58bff02e657c62e7f9d2'
 )
 
 package() {
