@@ -103,7 +103,7 @@ jobs:
           t = p.read_text(encoding="utf-8")
           t = re.sub(r"^pkgver=.*$", f"pkgver={os.environ['VERSION']}", t, count=1, flags=re.M)
           t = re.sub(r"^pkgrel=.*$", "pkgrel=1", t, count=1, flags=re.M)
-          t = re.sub(r"(?ms)^noextract=\(.*?^\)", 'noextract=("concat-${pkgver}-x86_64.deb")', t, count=1)
+          t = re.sub(r"(?m)^noextract=.*$", 'noextract=("concat-${pkgver}-x86_64.deb")', t, count=1)
           t = re.sub(r"(?ms)^source=\(.*?^\)", f'source=(\n  "concat-{pv}-x86_64.deb::{os.environ["URL"]}"\n)', t, count=1)
           t = re.sub(r"(?ms)^sha256sums=\(.*?^\)", f"sha256sums=(\n  '{os.environ['SHA']}'\n)", t, count=1)
           p.write_text(t, encoding="utf-8")
